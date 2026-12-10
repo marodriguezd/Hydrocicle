@@ -14,7 +14,7 @@ export const ShowerScreen = () => {
   const { t } = useTranslation();
 
   const [isPacingActive, setIsPacingActive] = useState<boolean>(() => {
-    return localStorage.getItem('omega_cold_pacing') === 'true';
+    return localStorage.getItem('zen_cold_pacing') === 'true';
   });
 
   if (phase !== 'hot' && phase !== 'cold') return null;
@@ -26,7 +26,7 @@ export const ShowerScreen = () => {
   const togglePacing = () => {
     setIsPacingActive(prev => {
       const next = !prev;
-      localStorage.setItem('omega_cold_pacing', String(next));
+      localStorage.setItem('zen_cold_pacing', String(next));
       return next;
     });
   };
@@ -72,7 +72,7 @@ export const ShowerScreen = () => {
       <div 
         className="instruction" 
         style={{ 
-          color: isHot ? 'var(--omega-warm-amber, #ff7a00)' : 'var(--omega-cold-blue, #00d2ff)', 
+          color: isHot ? 'var(--zen-warm-amber, #ff7a00)' : 'var(--zen-cold-blue, #00d2ff)', 
           fontSize: '1.3rem', 
           fontWeight: 700,
           minHeight: '2rem'
@@ -92,7 +92,7 @@ export const ShowerScreen = () => {
             alignItems: 'center',
             gap: '0.4rem',
             backgroundColor: isPacingActive ? 'rgba(0, 210, 255, 0.2)' : 'rgba(255, 255, 255, 0.05)',
-            border: `1px solid ${isPacingActive ? 'var(--omega-cold-blue, #00d2ff)' : 'rgba(255, 255, 255, 0.15)'}`,
+            border: `1px solid ${isPacingActive ? 'var(--zen-cold-blue, #00d2ff)' : 'rgba(255, 255, 255, 0.15)'}`,
             color: isPacingActive ? '#00d2ff' : 'var(--color-muted)',
             padding: '0.25rem 0.75rem',
             borderRadius: '9999px',
@@ -129,7 +129,7 @@ export const ShowerScreen = () => {
       {isHot && (
         <div style={{ fontSize: '0.85rem', color: 'var(--color-muted)', display: 'flex', gap: '0.4rem', justifyContent: 'center', alignItems: 'center' }}>
           <span>{t('nextPhaseLabel', { defaultValue: 'Siguiente:' })}</span>
-          <span style={{ color: 'var(--omega-cold-blue, #00d2ff)', fontWeight: 600 }}>
+          <span style={{ color: 'var(--zen-cold-blue, #00d2ff)', fontWeight: 600 }}>
             {t('coldPhase', { defaultValue: 'Frío' })} ({formatTimeDigital(config.coldDuration)})
           </span>
         </div>

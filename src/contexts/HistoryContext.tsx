@@ -62,7 +62,7 @@ export const HistoryProvider = ({ children }: { children: React.ReactNode }) => 
   useEffect(() => {
     localStorage.setItem('hydrocicleHistory', JSON.stringify(history));
     window.dispatchEvent(new CustomEvent('subapp-sync', { detail: { type: 'history', app: 'hydro' } }));
-    window.dispatchEvent(new CustomEvent('omega-sync'));
+    window.dispatchEvent(new CustomEvent('zen-sync'));
     
     // Calculate streaks
     if (history.length === 0) {
@@ -124,14 +124,14 @@ export const HistoryProvider = ({ children }: { children: React.ReactNode }) => 
     setHistory(prev => {
       const updated = prev.map(s => s.id === id ? { ...s, ...updates } : s);
       try {
-        const store = JSON.parse(localStorage.getItem('omega_wimhof_store') || '{}');
+        const store = JSON.parse(localStorage.getItem('zen_wimhof_store') || '{}');
         if (store.coldHistory) {
           const match = store.coldHistory.find((c: any) => c.id === id || c.id === `hc-${id}`);
           if (match) {
             if (updates.waterTemp !== undefined) match.waterTemp = updates.waterTemp;
             if (updates.tempUnit !== undefined) match.tempUnit = updates.tempUnit;
-            localStorage.setItem('omega_wimhof_store', JSON.stringify(store));
-            window.dispatchEvent(new CustomEvent('omega-store-update'));
+            localStorage.setItem('zen_wimhof_store', JSON.stringify(store));
+            window.dispatchEvent(new CustomEvent('zen-store-update'));
           }
         }
       } catch (e) {}
