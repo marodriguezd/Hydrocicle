@@ -121,7 +121,7 @@ export const ShowerScreen = () => {
         onClick={handlePlayPause}
       />
 
-      <div className="timer-display" style={{ margin: '0.4rem 0' }}>
+      <div className="timer-display" style={{ margin: '0.4rem 0' }} aria-live="polite">
         {formatTimeDigital(timeLeft)}
       </div>
 

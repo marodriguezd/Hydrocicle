@@ -58,7 +58,10 @@ const hydroTranslations = {
     resetSessionLabel: "Reiniciar sesión",
     pauseLabel: "Pausa",
     resumeLabel: "Reanudar",
-    skipPhaseLabel: "Saltar fase"
+    skipPhaseLabel: "Saltar fase",
+    safetyTitle: "Seguridad",
+    safetyText: "La exposición al frío intenso produce efectos fisiológicos potentes y puede provocar mareos o desmayos. Nunca practiques inmersión en frío en solitario en aguas abiertas y no permanezcas en el agua fría si te sientes mal: sal del frío y respira con normalidad si sientes mareo, entumecimiento o malestar. No practiques conduciendo ni en situaciones donde un mareo pueda ponerte en peligro. Consulta a un médico antes de practicar si tienes problemas cardiovasculares, epilepsia o estás embarazada. Estas técnicas no son un tratamiento médico.",
+    safetyAckBtn: "Entendido"
   },
   en: {
     appTitle: "HydroCycle",
@@ -118,7 +121,10 @@ const hydroTranslations = {
     resetSessionLabel: "Reset session",
     pauseLabel: "Pause",
     resumeLabel: "Resume",
-    skipPhaseLabel: "Skip phase"
+    skipPhaseLabel: "Skip phase",
+    safetyTitle: "Safety",
+    safetyText: "Intense cold exposure produces powerful physiological effects and can cause dizziness or fainting. Never practice cold immersion alone in open water, and do not stay in cold water if you feel unwell: exit the cold and breathe normally if you feel dizzy, numb, or unwell. Do not practice while driving or anywhere a faint could put you in danger. Consult a physician before practicing if you have cardiovascular conditions, epilepsy, or are pregnant. These techniques are not medical treatment.",
+    safetyAckBtn: "I understand"
   },
   fr: {
     appTitle: "HydroCycle",
@@ -178,7 +184,10 @@ const hydroTranslations = {
     resetSessionLabel: "Réinitialiser la séance",
     pauseLabel: "Pause",
     resumeLabel: "Reprendre",
-    skipPhaseLabel: "Passer la phase"
+    skipPhaseLabel: "Passer la phase",
+    safetyTitle: "Sécurité",
+    safetyText: "L'exposition intense au froid produit des effets physiologiques puissants et peut provoquer des vertiges ou un évanouissement. Ne pratiquez jamais l'immersion en eau froide seul en eau libre et ne restez pas dans l'eau froide si vous vous sentez mal : sortez du froid et respirez normalement en cas de vertiges, d'engourdissement ou de malaise. Ne pratiquez pas au volant ni dans toute situation où un malaise pourrait vous mettre en danger. Consultez un médecin avant de pratiquer si vous avez des problèmes cardiovasculaires, de l'épilepsie ou si vous êtes enceinte. Ces techniques ne constituent pas un traitement médical.",
+    safetyAckBtn: "J'ai compris"
   },
   it: {
     appTitle: "HydroCycle",
@@ -238,7 +247,10 @@ const hydroTranslations = {
     resetSessionLabel: "Ripristina sessione",
     pauseLabel: "Pausa",
     resumeLabel: "Riprendi",
-    skipPhaseLabel: "Salta fase"
+    skipPhaseLabel: "Salta fase",
+    safetyTitle: "Sicurezza",
+    safetyText: "L'esposizione intensa al freddo produce effetti fisiologici potenti e può causare vertigini o svenimenti. Non praticare mai l'immersione in acqua fredda da solo in acque libere e non restare nell'acqua fredda se ti senti male: esci dal freddo e respira normalmente se avverti vertigini, intorpidimento o malessere. Non praticare alla guida né in situazioni in cui uno svenimento potrebbe metterti in pericolo. Consulta un medico prima di praticare se hai problemi cardiovascolari, epilessia o sei in gravidanza. Queste tecniche non sono un trattamento medico.",
+    safetyAckBtn: "Ho capito"
   },
   de: {
     appTitle: "HydroCycle",
@@ -298,7 +310,10 @@ const hydroTranslations = {
     resetSessionLabel: "Sitzung zurücksetzen",
     pauseLabel: "Pause",
     resumeLabel: "Fortsetzen",
-    skipPhaseLabel: "Phase überspringen"
+    skipPhaseLabel: "Phase überspringen",
+    safetyTitle: "Sicherheit",
+    safetyText: "Intensive Kälteexposition hat starke physiologische Wirkungen und kann Schwindel oder Ohnmacht verursachen. Übe Kälteimmersion niemals allein in offenen Gewässern und bleibe nicht im kalten Wasser, wenn dir unwohl wird: Verlasse die Kälte und atme normal weiter, wenn dir schwindelig wird, du Taubheit spürst oder dir unwohl ist. Übe nicht beim Autofahren oder in Situationen, in denen eine Ohnmacht dich gefährden könnte. Sprich vor dem Üben mit einem Arzt, wenn du Herz-Kreislauf-Probleme oder Epilepsie hast oder schwanger bist. Diese Techniken sind keine medizinische Behandlung.",
+    safetyAckBtn: "Verstanden"
   },
   pt: {
     appTitle: "HydroCycle",
@@ -358,7 +373,10 @@ const hydroTranslations = {
     resetSessionLabel: "Reiniciar sessão",
     pauseLabel: "Pausa",
     resumeLabel: "Retomar",
-    skipPhaseLabel: "Pular fase"
+    skipPhaseLabel: "Pular fase",
+    safetyTitle: "Segurança",
+    safetyText: "A exposição intensa ao frio produz efeitos fisiológicos potentes e pode provocar tonturas ou desmaios. Nunca pratiques imersão em água fria sozinho em águas abertas e não permaneças na água fria se te sentires mal: sai do frio e respira normalmente se sentires tonturas, dormência ou mal-estar. Não pratiques a conduzir nem em situações em que um desmaio te possa colocar em perigo. Consulta um médico antes de praticar se tiveres problemas cardiovasculares, epilepsia ou estiveres grávida. Estas técnicas não são um tratamento médico.",
+    safetyAckBtn: "Entendi"
   },
   zh: {
     appTitle: "HydroCycle",
@@ -418,7 +436,10 @@ const hydroTranslations = {
     resetSessionLabel: "重置会话",
     pauseLabel: "暂停",
     resumeLabel: "继续",
-    skipPhaseLabel: "跳过阶段"
+    skipPhaseLabel: "跳过阶段",
+    safetyTitle: "安全提示",
+    safetyText: "强烈的冷水暴露会产生强烈的生理反应，可能导致头晕或晕厥。切勿独自在开放水域进行冷水浸泡；如感到不适，不要继续待在冷水中：如感到头晕、麻木或不适，请离开寒冷环境并正常呼吸。切勿在驾驶时或在晕厥可能带来危险的场合练习。如患有心血管疾病、癫痫或怀孕，请在练习前咨询医生。这些技巧不能替代医疗治疗。",
+    safetyAckBtn: "我已了解"
   }
 };
 
