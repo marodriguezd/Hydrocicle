@@ -21,8 +21,8 @@ export const SettingsContext = createContext<SettingsState | null>(null);
 export const SettingsProvider = ({ children }: { children: React.ReactNode }) => {
   const [config, setConfig] = useState<AppConfig>(() => {
     const saved = localStorage.getItem('hydrocicleConfig');
-    const omegaLang = localStorage.getItem('omega_language');
-    const omegaTheme = localStorage.getItem('omega_theme');
+    const zenLang = localStorage.getItem('zen_language');
+    const zenTheme = localStorage.getItem('zen_theme');
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
@@ -32,8 +32,8 @@ export const SettingsProvider = ({ children }: { children: React.ReactNode }) =>
           rounds: parsed.rounds || 1,
           volume: parsed.volume !== undefined ? parsed.volume : 0.5,
           soundscape: parsed.soundscape || 'none',
-          language: parsed.language || omegaLang || 'es',
-          theme: parsed.theme || omegaTheme || 'dark',
+          language: parsed.language || zenLang || 'es',
+          theme: parsed.theme || zenTheme || 'dark',
           preset: parsed.preset || 'standard'
         };
       } catch (e) {
@@ -46,8 +46,8 @@ export const SettingsProvider = ({ children }: { children: React.ReactNode }) =>
       rounds: 1,
       volume: 0.5,
       soundscape: 'none',
-      language: omegaLang || 'es',
-      theme: omegaTheme || 'dark',
+      language: zenLang || 'es',
+      theme: zenTheme || 'dark',
       preset: 'standard'
     };
   });
@@ -56,11 +56,11 @@ export const SettingsProvider = ({ children }: { children: React.ReactNode }) =>
     setConfig(prev => {
       const next = { ...prev, ...updates };
       if (updates.language) {
-        localStorage.setItem('omega_language', updates.language);
+        localStorage.setItem('zen_language', updates.language);
         window.dispatchEvent(new CustomEvent('subapp-sync', { detail: { language: updates.language } }));
       }
       if (updates.theme) {
-        localStorage.setItem('omega_theme', updates.theme);
+        localStorage.setItem('zen_theme', updates.theme);
         window.dispatchEvent(new CustomEvent('subapp-sync', { detail: { theme: updates.theme } }));
       }
       return next;
@@ -69,11 +69,11 @@ export const SettingsProvider = ({ children }: { children: React.ReactNode }) =>
 
   useEffect(() => {
     const handleSync = () => {
-      const omegaLang = localStorage.getItem('omega_language');
-      const omegaTheme = localStorage.getItem('omega_theme');
+      const zenLang = localStorage.getItem('zen_language');
+      const zenTheme = localStorage.getItem('zen_theme');
       setConfig(prev => {
-        const nextLang = omegaLang || prev.language;
-        const nextTheme = omegaTheme || prev.theme;
+        const nextLang = zenLang || prev.language;
+        const nextTheme = zenTheme || prev.theme;
         if (nextLang !== prev.language || nextTheme !== prev.theme) {
           return { ...prev, language: nextLang, theme: nextTheme };
         }
@@ -81,10 +81,10 @@ export const SettingsProvider = ({ children }: { children: React.ReactNode }) =>
       });
     };
 
-    window.addEventListener('omega-sync', handleSync);
+    window.addEventListener('zen-sync', handleSync);
     window.addEventListener('storage', handleSync);
     return () => {
-      window.removeEventListener('omega-sync', handleSync);
+      window.removeEventListener('zen-sync', handleSync);
       window.removeEventListener('storage', handleSync);
     };
   }, []);
