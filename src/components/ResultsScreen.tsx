@@ -95,8 +95,15 @@ export const ResultsScreen = () => {
         const storeStr = localStorage.getItem('zen_wimhof_store');
         if (storeStr) {
           const store = JSON.parse(storeStr);
-          if (store.coldHistory && store.coldHistory[0]) {
-            store.coldHistory[0].sensations = next;
+          // Write sensations onto the record of the session just saved,
+          // located by its id (Block 2, audit finding 23) — index [0] is
+          // only the newest in append order, not after an overwrite import.
+          // The `hc-` fallback mirrors the lookup in HistoryContext.
+          const record = Array.isArray(store.coldHistory)
+            ? store.coldHistory.find((c: any) => c.id === savedIdRef.current || c.id === `hc-${savedIdRef.current}`)
+            : undefined;
+          if (record) {
+            record.sensations = next;
             localStorage.setItem('zen_wimhof_store', JSON.stringify(store));
             window.dispatchEvent(new CustomEvent('zen-store-update'));
           }

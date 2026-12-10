@@ -64,7 +64,7 @@ export const ShowerScreen = () => {
       : t('coldPhase', { defaultValue: 'Agua Fría' });
 
   return (
-    <div id="exerciseScreen" className="screen active shower-screen" style={{ justifyContent: 'space-evenly' }}>
+    <div id="hydroExerciseScreen" className="screen active shower-screen" style={{ justifyContent: 'space-evenly' }}>
       <div className="round-info">
         {t('roundInfo', { current: currentRound, total: config.rounds })}
       </div>
