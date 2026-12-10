@@ -5,7 +5,9 @@ import { useTranslation } from '../hooks/useTranslation';
 import { playTone, useTimer } from '../contexts/TimerContext';
 import { formatTimeDigital } from '../utils/timeFormat';
 import { BreathingSphere } from './BreathingSphere';
-import { Flame, Snowflake, VolumeX, CloudRain, Waves, Wind, Square, Play } from 'lucide-react';
+import { Flame, Snowflake, VolumeX, CloudRain, Waves, Wind, Square, Play, ShieldAlert, ChevronDown } from 'lucide-react';
+
+const SAFETY_ACK_KEY = 'zen_safety_ack_cold';
 
 export const ConfigScreen = () => {
   const { config, updateConfig } = useSettings();
@@ -14,6 +16,13 @@ export const ConfigScreen = () => {
   const { t } = useTranslation();
 
   const [testingSoundscape, setTestingSoundscape] = useState<boolean>(false);
+  const [safetyAcked, setSafetyAcked] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(SAFETY_ACK_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
   const testSoundscapeRef = useRef<HTMLAudioElement | null>(null);
 
   // Clean up soundscape test audio on unmount
@@ -48,7 +57,17 @@ export const ConfigScreen = () => {
     }
   }, [testingSoundscape, config.soundscape, config.volume]);
 
+  const handleSafetyAck = () => {
+    try {
+      localStorage.setItem(SAFETY_ACK_KEY, 'true');
+    } catch {
+      // Storage unavailable: acknowledging still applies to this session.
+    }
+    setSafetyAcked(true);
+  };
+
   const handleStart = () => {
+    if (!safetyAcked) return;
     setTestingSoundscape(false);
     startSession();
   };
@@ -275,6 +294,19 @@ export const ConfigScreen = () => {
         </div>
       </div>
 
+      {!safetyAcked && (
+        <div className="safety-card" role="alert">
+          <div className="safety-card-header">
+            <ShieldAlert size={20} />
+            <span>{t('safetyTitle')}</span>
+          </div>
+          <p className="safety-text">{t('safetyText')}</p>
+          <button type="button" className="safety-ack-btn" onClick={handleSafetyAck}>
+            {t('safetyAckBtn')}
+          </button>
+        </div>
+      )}
+
       {/* Buttons */}
       <div className="config-buttons">
         <button className="reset-config-btn" onClick={handleResetConfig}>
@@ -283,10 +315,23 @@ export const ConfigScreen = () => {
         <button className="reset-config-btn" onClick={() => { setTestingSoundscape(false); setPhase('stats'); }}>
           {t('statsBtn')}
         </button>
-        <button className="start-button" onClick={handleStart}>
+        <button className="start-button" onClick={handleStart} disabled={!safetyAcked}>
           {t('startBtn')}
         </button>
       </div>
+
+      <details className="safety-details">
+        <summary className="safety-summary">
+          <span className="safety-summary-left">
+            <ShieldAlert size={16} />
+            <span>{t('safetyTitle')}</span>
+          </span>
+          <ChevronDown size={16} className="safety-arrow" />
+        </summary>
+        <div className="safety-expanded-content">
+          <p className="safety-text">{t('safetyText')}</p>
+        </div>
+      </details>
     </div>
   );
 };
